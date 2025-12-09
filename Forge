@@ -1,0 +1,49 @@
+local CoreGui = game:GetService("CoreGui")
+
+local Screen = Instance.new("ScreenGui")
+Screen.Name = "BlackScreenDiscord"
+Screen.Parent = CoreGui
+Screen.IgnoreGuiInset = true
+
+local Frame = Instance.new("Frame")
+Frame.Parent = Screen
+Frame.Size = UDim2.new(1,0,1,0)
+Frame.BackgroundColor3 = Color3.new(0,0,0)
+
+local Title = Instance.new("TextLabel")
+Title.Parent = Frame
+Title.Size = UDim2.new(1,0,0,100)
+Title.Position = UDim2.new(0,0,0.35,0)
+Title.BackgroundTransparency = 1
+Title.Text = "JOIN DISCORD"
+Title.TextColor3 = Color3.fromRGB(255,255,255)
+Title.TextSize = 48
+Title.Font = Enum.Font.GothamBold
+
+local Button = Instance.new("TextButton")
+Button.Parent = Frame
+Button.Size = UDim2.new(0,250,0,60)
+Button.Position = UDim2.new(0.5,-125,0.55,0)
+Button.BackgroundColor3 = Color3.fromRGB(40,40,40)
+Button.Text = "COPY DISCORD LINK"
+Button.TextColor3 = Color3.fromRGB(255,255,255)
+Button.TextSize = 22
+Button.Font = Enum.Font.GothamBold
+Button.AutoButtonColor = true
+Button.BorderSizePixel = 0
+
+local UICorner = Instance.new("UICorner", Button)
+UICorner.CornerRadius = UDim.new(0,10)
+
+local link = "https://discord.gg/WpNZDvWU2B"
+
+Button.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(link)
+    elseif toclipboard then
+        toclipboard(link)
+    end
+    Button.Text = "COPIED!"
+    task.wait(1.5)
+    Button.Text = "COPY DISCORD LINK"
+end)
